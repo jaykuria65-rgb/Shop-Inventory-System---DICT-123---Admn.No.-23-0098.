@@ -1,0 +1,71 @@
+#include <iostream>  // lets us use cout and cin
+#include <string>   // lets us use the string data type
+
+using namespace std;  // so we don't have to write std:: every time
+
+
+
+int stock[6] = {50, 30, 20, 15, 40, 25};  // stores the stock amount for each item
+string items[6] = {"Bananas", "Tomatoes", "Bread", "Milk", "Eggs", "Rice"};  // stores the name of each item
+
+
+
+void showItems() {  // function that displays all items and their stock
+    cout << "\n--- Shop Inventory ---\n";  // prints a heading
+    for (int i = 0; i < 6; i++) {  // loops through all 6 items
+        cout << i+1 << ". " << items[i] << " - Stock: " << stock[i] << "\n";  // prints each item's number, name, and stock
+    }  // end of for loop
+}  // end of showItems
+
+
+
+void searchItem() {  // function that searches for an item by name
+    string search;  // variable to hold what the user types
+    cout << "Enter item name to search: ";  // asks the user to type a name
+    cin >> search;  // reads the name the user typed
+    for (int i = 0; i < 6; i++) {  // loops through all items to find a match
+        if (items[i] == search) {  // checks if the current item matches what was typed
+            cout << items[i] << " - Stock: " << stock[i] << "\n";  // prints the found item and its stock
+            return;  // stops the function since we found what we need
+        }  // end of if
+    }  // end of for loop
+    cout << "Item not found.\n";  // runs only if no match was found
+}  // end of searchItem
+
+
+
+void buyItem() {  // function that handles a purchase
+    int choice, amount;  // choice = item selected, amount = how many to buy
+    showItems();  // shows the list so the user knows what to choose from
+    cout << "Select item number: ";  // asks user to pick an item by number
+    cin >> choice;  // reads the number the user chose
+    choice = choice - 1;  // adjusts for arrays starting at 0, not 1
+    cout << "How many " << items[choice] << " does the buyer want? ";  // asks how many of that item
+    cin >> amount;  // reads the amount the buyer wants
+    if (amount > stock[choice]) {  // checks if we have enough in stock
+        cout << "OUT OF STOCK.\n";  // not enough stock, display warning
+    } else {  // if there is enough stock
+        stock[choice] = stock[choice] - amount;  // reduces the stock by the amount bought
+        cout << "Done! Remaining stock: " << stock[choice] << "\n";  // confirms sale and shows remaining stock
+    }  // end of if/else
+}  // end of buyItem
+
+
+
+int main() {  // main function — this is where the program starts
+    int option;  // stores the menu choice the user picks
+    cout << "Welcome to the Shop Inventory System\n";  // greeting message
+    do {  // do-while loop — keeps the menu running until the user exits
+        cout << "\n1. View all items\n";  // menu option 1
+        cout << "2. Search for an item\n";  // menu option 2
+        cout << "3. Buy an item\n";  // menu option 3
+        cout << "4. Exit\n";  // menu option 4
+        cout << "Choose: ";  // prompts the user to make a choice
+        cin >> option;  // reads the user's choice
+        if (option == 1) showItems();  // if user chose 1, call showItems
+        if (option == 2) searchItem();  // if user chose 2, call searchItem
+        if (option == 3) buyItem();  // if user chose 3, call buyItem
+    } while (option != 4);  // keeps looping until the user picks 4 to exit
+    cout << "Goodbye!\n";  // farewell message when the program ends
+    return 0;  // tells the system the program finished successfully
+}  // end of main
